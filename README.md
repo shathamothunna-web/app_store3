@@ -1,16 +1,22 @@
-# app_sotre_2
+# Hi
+cd E:\bigData\kafka 
 
-A new Flutter project.
+.\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
 
-## Getting Started
+---------
 
-This project is a starting point for a Flutter application.
+cd E:\bigData\kafka
 
-A few resources to get you started if this is your first Flutter project:
+.\bin\windows\kafka-server-start.bat .\config\server.properties
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---------
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+.\bin\windows\kafka-topics.bat --create --topic test --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+---------
+
+Verify the topic exists:
+
+.\bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
+
+-----------------
